@@ -77,7 +77,7 @@ R.forEach(r=>{
   const ch=$('div','chips');Object.entries(fam).forEach(([k,v])=>ch.append($('span','chip',k+' x'+v)));
   L.append($('h3',null,'Pola yang ditemukan'));
   if(r.hits.length)L.append(ch);else L.append($('p','empty','Tidak ada pola yang cocok.'));
-  const sp=r.specifics||{};L.append($('h3',null,'Isi spesifik (bukti pembanding)'),$('p',null,(sp.angka||0)+' angka, '+(sp.nama||0)+' nama, '+(sp.alat||0)+' alat atau teknologi, dari '+r.words+' kata.'));
+  const sp=r.specifics||{};L.append($('h3',null,'Isi spesifik (bukti pembanding)'),$('p',null,(sp.angka||0)+' angka, '+(sp.nama||0)+' nama, '+(sp.alat||0)+' alat atau teknologi, '+(sp.suara||0)+' tanda suara penulis (kutipan, tanda kurung, pertanyaan, pendapat), dari '+r.words+' kata.'));
   const Rr=$('div');Rr.append($('h3',null,'Perbaikan siap salin'));
   if(r.rewrite&&r.rewrite.trim()){
     const ta=document.createElement('textarea');ta.readOnly=true;ta.value=r.rewrite;ta.setAttribute('aria-label','Perbaikan untuk '+r.name);Rr.append(ta);
