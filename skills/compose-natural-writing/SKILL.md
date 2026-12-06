@@ -50,7 +50,7 @@ A model picks the likeliest next word, so it drifts to the choice that suits eve
 
 ## Output format
 
-Return the final text first. Then, only if useful: "Changed:" (2 to 4 short items) and "Check:" (facts you could not verify). In file mode, write only the final text to the file and keep code, data and link targets unchanged.
+Return the final text first. Then, only if useful: a short list of what changed (2 to 4 items) and a note on facts you could not verify. Write these labels in the language of the text: "Perubahan:" and "Periksa:" for Indonesian, "Changed:" and "Check:" for English. In file mode, write only the final text to the file and keep code, data and link targets unchanged.
 
 ## Honesty
 
