@@ -29,15 +29,21 @@ The patterns come from `detect-ai-writing/references/patterns.md`, the banned fi
 6. **Deliver.** Publish the page as an artifact when the Artifact tool is available (private by default), otherwise send `dashboard.html` as a file. Resumes contain personal data: do not publish publicly and do not share the link unless the user asks. Mention this in one line.
 7. **Reply briefly.** One sentence on the result (how many are high, medium, low), the one-line meaning of the percentage, and anything you could not check. Do not paste the resumes back into chat.
 
+## What the index counts
+
+Word and phrase families (significance, cluster vocabulary, copula avoidance, negative parallelism, clichéd openers, restating closers, bright-future closers, banned filler, vague attribution, unsupported "potential" claims, chat leftovers, placeholders, -ing riders, resume clichés, forced triads), plus document-shape cues that a real December 2022 ChatGPT essay exposed: the same four-word phrase repeated, paragraphs opened by stock transitions (Another, However, In conclusion), uniform sentence length, formal connectors opening most sentences, and a long text with no number, name, tool or sign of the writer's voice. Counter-evidence lowers the index: numbers, names, tools, quoted speech, parentheses, questions and stated opinion ("saya kira", "I think"). Calibration set: `evals/fixtures.txt` (two authored pattern-heavy texts, one genuine ChatGPT essay, one mixed, one human) plus a 2020 human essay scored 5 and a 2025 ChatGPT Indonesian essay scored 100 during development.
+
 ## Honest limits to state when relevant
 
 - The regex lists are small and dated. New phrasing will score low, and common human phrases will score high.
 - Short resumes give unstable scores.
 - Bulleted resumes with real numbers usually score low even when a model drafted them.
 - Scores across languages are not comparable with certainty because the Indonesian list is a hypothesis.
+- The index saturates at 100, so two high texts cannot be ranked against each other by score; use the pattern count and families instead.
+- A long reflective text with no numbers and no dialogue can collect a few shape-level points even when a person wrote it. Say so when the only hits are shape-level.
 
 ## Files
 
 - `scripts/score.py`: scoring and data extraction (standard library only).
 - `scripts/render_dashboard.py`: single-file HTML dashboard. Text is inserted with `textContent`, so resume content cannot inject markup.
-- `evals/fixtures.txt`: one bundle file with four sample resumes (two pattern-heavy, one specific human, one mixed), each introduced by a line like `=== name ===`, for checking that scores spread across the bands: expected roughly high, high, medium, low.
+- `evals/fixtures.txt`: one bundle file with five samples, each introduced by a line like `=== name ===`: two authored pattern-heavy texts, one mixed, one specific human text, and the six-paragraph metaverse essay ChatGPT produced on 5 December 2022 (published as AI output on ryanschultz.com). Expected bands: high, high, medium, low, high.
