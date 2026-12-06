@@ -30,11 +30,16 @@ A model picks the likeliest next word, so it drifts to the choice that suits eve
 - Cut the "not X but Y" frame unless the reader really believes X. State Y.
 - Break forced triads. Use the number of items the content has.
 - Cut stacked hedges. Keep one hedge where doubt is real, and say what the doubt is.
+- Vary sentence length and sentence openings. Do not start most sentences with a formal connector (Oleh karena itu, Selain itu, Moreover, Furthermore); generated essays do, human essays do not.
 - Replace "-ing" riders and "dengan demikian meningkatkan..." tails with the actual consequence or delete.
 - Limit dashes. In Indonesian use comma, colon or full stop. Match the writer's habit if a sample shows one.
 - Keep formatting honest: bold only where a reader needs to find something; headings in sentence case; no emoji bullets unless the genre uses them.
 - Strip chat leftovers: greetings, "semoga membantu", offers, placeholders.
 - Keep every supported claim. Do not add facts. Do not drop numbers, names, dates or limits during shortening.
+
+## Banned filler (hard rule)
+
+`references/kata-pengisi.md` lists words and phrases the user has banned, starting with "semata-mata", plus the author's additions. Tingkat 1 never appears in output, in either language. Tingkat 2 appears only when the word is a technical term in context. Before returning any text, search it for every Tingkat 1 entry; if one survives, rewrite that sentence around its point rather than deleting the word alone. When the user bans a new word, add it to the file in the same turn.
 
 ## Language rules
 
