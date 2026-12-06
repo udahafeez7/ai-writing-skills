@@ -11,7 +11,7 @@ Goal: for each resume, give an honest pattern-density index, show where the patt
 
 The score is a pattern-density index from 0 to 100: weighted hits of listed patterns per 100 words, reduced when the text carries specifics (numbers, names, dates, tools). It is not the probability that AI wrote the resume. Say this in the reply every time, in one line. Never call a person dishonest because of a score. A resume with a high index may be a human who copied template phrases, and a low index does not prove a human wrote it. Bands: below 25 low, 25 to 54 medium, 55 and above high, and "terlalu pendek" under 40 words (not scored).
 
-The patterns come from `detect-ai-writing/references/patterns.md`, plus a resume cliché list that is the skill author's hypothesis, not from the three research sources. Hiring decisions should never rest on this score alone.
+The patterns come from `detect-ai-writing/references/patterns.md`, the banned filler list in `compose-natural-writing/references/kata-pengisi.md`, two structural cues (uniform sentence length, formal connectors opening most sentences) and a resume cliché list that is the skill author's hypothesis. Hiring decisions should never rest on this score alone: when few resumes in a pile are AI-written, most flags are false even for a good detector (Tsigaris and Teixeira da Silva 2026 in `detect-ai-writing/references/evidence.md`).
 
 ## Workflow
 
@@ -22,6 +22,7 @@ The patterns come from `detect-ai-writing/references/patterns.md`, plus a resume
    - Use only facts that are in that resume. Never invent employers, dates, numbers, tools or achievements. Never use facts from another resume or an earlier turn.
    - Replace clichés with what the person did. If the resume has no fact to put there, delete the phrase. Do not leave bracket placeholders in the corrected text.
    - Put what is missing in the `gaps` list as short instructions to the owner ("Tambahkan hasil berangka untuk peran di X"). The owner fills these in, not you.
+   - Never use a Tingkat 1 word from `kata-pengisi.md` ("semata-mata" and the rest) in the corrected version.
    - Keep the language of the original resume. Keep section order unless the user asks otherwise.
    - If a resume has under 40 words or no readable text, leave `rewrite` empty and say why.
 5. **Render.** Run `python scripts/render_dashboard.py scores.json --out dashboard.html`. The page shows tiles (count, average, number high, number with a fix), a ranked list with a bar and percentage, the original text with patterns highlighted, the pattern list, the specifics count, a corrected version in a copy box with a "Salin perbaikan" button, and the owner's gaps.
