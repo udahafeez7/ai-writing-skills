@@ -15,7 +15,7 @@ A model picks the likeliest next word, so it drifts to the choice that suits eve
 
 1. **Know the reader and the job.** Who reads this, what should they do or understand afterwards? Put that first.
 2. **Collect the facts.** List the real specifics available: numbers, names, dates, results, limits, the writer's own view. If a needed fact is missing, ask for it or write a plainer sentence. Never invent a fact, citation, quote or figure to sound concrete.
-3. **Match the voice.** If the user gives a sample, copy its sentence length, word choice, punctuation and openings. The sample overrides every rule here. Without a sample: personal and opinion texts keep opinions, doubt and asides; reference, legal and technical texts stay neutral and plain.
+3. **Match the voice.** If the user gives a sample, copy its sentence length, word choice, punctuation and openings. The sample overrides every rule here. For Indonesian in an official register, read `references/gaya-penulis.md`: it records how the author reshapes a plain draft into formal academic phrasing, and it overrides the plain-verb defaults in `references/id-baku.md`. Without a sample: personal and opinion texts keep opinions, doubt and asides; reference, legal and technical texts stay neutral and plain.
 4. **Draft, then audit.** Write for the reader, then run the checklist below and the pattern catalogue. Fix by rewriting the sentence around its point, not by swapping one flagged word for a synonym.
 5. **Read it aloud.** Anything you would not say to the reader's face gets rewritten. Vary sentence length: some short, some long.
 6. **Report briefly.** Give the text, then one or two lines on what changed or what is still unverified. No lecture.
