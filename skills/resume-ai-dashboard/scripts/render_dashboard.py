@@ -60,7 +60,7 @@ const tiles=document.getElementById('tiles');
 [[R.length,'resume diperiksa'],[avg+'%','rata-rata indeks'],[R.filter(r=>r.band==='tinggi').length,'indeks tinggi (55 ke atas)'],[R.filter(r=>r.rewrite&&r.rewrite.trim()).length,'perbaikan siap salin']].forEach(([n,l])=>{const t=$('div','tile');t.append($('b',null,n),$('span',null,l));tiles.append(t)});
 function highlight(text,hits){
   const box=$('div','orig');let pos=0;const hs=hits.slice().sort((a,b)=>a.start-b.start);
-  hs.forEach(h=>{if(h.start<pos)return;box.append(document.createTextNode(text.slice(pos,h.start)));const m=$('mark',null,text.slice(h.start,h.end));m.title=h.label;box.append(m);pos=h.end});
+  hs.forEach(h=>{if(h.end<=h.start||h.start<pos)return;box.append(document.createTextNode(text.slice(pos,h.start)));const m=$('mark',null,text.slice(h.start,h.end));m.title=h.label;box.append(m);pos=h.end});
   box.append(document.createTextNode(text.slice(pos)));return box}
 async function copy(txt,ta,ok){
   try{await navigator.clipboard.writeText(txt)}catch(e){ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy')}catch(_){ }ta.setAttribute('readonly','')}
