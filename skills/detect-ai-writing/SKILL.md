@@ -55,3 +55,7 @@ Keep it short when few signs appear. Do not pad a clean text with invented findi
 - Strong on one sighting: leftover chat wrappers ("Certainly!", "I hope this helps", "Would you like..."), placeholders left unfilled, Markdown or odd markup in a plain-text place, fake or unresolvable references, tracking parameters in links, knowledge-cutoff statements.
 - Strong when repeated: the negative-parallelism family, undue emphasis on significance and legacy, trailing "-ing" analysis, formulaic challenges-and-outlook endings, dense clusters of vocabulary favored by models.
 - Weak alone: dashes, transition words, passive voice, hyphenated pairs, single hedges, triads that carry three real items.
+
+## Banyak resume sekaligus
+
+Untuk beberapa resume atau CV dengan persentase dan versi perbaikan siap salin, pakai skill `resume-ai-dashboard`.
