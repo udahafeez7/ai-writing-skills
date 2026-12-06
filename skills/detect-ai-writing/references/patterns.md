@@ -100,3 +100,13 @@ These are plausible Indonesian counterparts. They are not from the three sources
 59. Bentuk pasif berlapis dan subjek hilang ("dilakukan upaya untuk dapat meningkatkan").
 60. Kata kaku yang tidak lazim bagi pembaca umum (misalnya "galat" untuk "kesalahan", "mangkus" untuk "efektif") dan akhiran berlebihan ("pengimplementasian").
 61. Daftar tiga serangkai yang dipaksakan dan tanda pisah panjang sebagai penyambung.
+
+## L. Structural cues from 2026 detection papers (R)
+
+62. Length matters: every detector in the 2026 survey degraded on short passages, and full manuscripts were easier to classify than abstracts. Treat a text under about 150 words as weak evidence in either direction.
+63. Sentence-length uniformity and a steady stream of formal connectors (therefore, moreover, furthermore; oleh karena itu, selain itu, lebih lanjut) at the start of sentences, across most paragraphs, was a transferable regularity of generated student essays. Human essays vary more.
+64. Paraphrase footprint: text that has been paraphrased or lightly edited loses most lexical cues while keeping document-level ones (uniform paragraph shape, every section ending with a summary line). When word-level cues are absent but shape-level cues remain, say that explicitly.
+
+## M. Filler words banned by the user (P)
+
+65. Words in `compose-natural-writing/references/kata-pengisi.md`, Tingkat 1, starting with "semata-mata". Flag each occurrence as a weak sign on its own and a moderate sign when three or more appear in one passage. The list is the user's standing instruction plus the author's hypotheses, not corpus evidence.
