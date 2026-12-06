@@ -1,0 +1,11 @@
+=== kandidat-a-ai-en ===
+Results-driven and passionate professional with a proven track record of delivering robust, innovative, and scalable solutions in today's fast-paced digital landscape. Adept at leveraging cutting-edge technologies to streamline processes, foster collaboration, and unlock new opportunities. A detail-oriented team player who thrives in dynamic environments, I spearheaded initiatives that not only improved efficiency but also showcased my commitment to excellence. My holistic approach serves as a testament to my dedication to continuous growth. In conclusion, I am eager to bring my skills to a forward-thinking organization.
+
+=== kandidat-b-ai-id ===
+Profesional yang berdedikasi tinggi dan berpengalaman luas dengan kemampuan yang baik dalam mengelola proyek secara komprehensif. Di era digital saat ini, saya memainkan peran penting dalam mendorong inovasi, tidak hanya meningkatkan efisiensi, tetapi juga membangun ekosistem kerja yang tangguh dan berkelanjutan. Sebagai pekerja keras yang mampu bekerja secara mandiri maupun tim, saya berkontribusi signifikan terhadap kemajuan organisasi. Dengan demikian, dapat disimpulkan bahwa saya merupakan kandidat yang tepat untuk posisi ini.
+
+=== kandidat-c-manusia ===
+Analis data di PT Telkom Indonesia (2021-2024). Membangun dashboard penjualan di Power BI untuk 14 cabang di Sumatera; waktu penyusunan laporan bulanan turun dari 3 hari ke 4 jam. Memindahkan 38 laporan Excel ke SQL Server dengan Python, dua di antaranya gagal dan saya tulis ulang manual. Tidak sempat menyelesaikan model prediksi churn, akurasinya baru 0,71 saat proyek dihentikan. Lulusan Teknik Informatika Universitas Andalas, IPK 3,62.
+
+=== kandidat-d-campuran ===
+Saya passionate di bidang pemasaran digital. Selama 2022 sampai 2025 di CV Mitra Padang, saya mengelola iklan Instagram dan Google untuk 9 klien toko online, dengan anggaran total sekitar Rp180 juta per tahun. Saya pekerja keras dan detail-oriented. Dua klien berhenti karena hasilnya kurang, dan itu pelajaran paling mahal yang saya dapat. Saya memakai Canva, Meta Ads, dan Google Analytics setiap hari.
