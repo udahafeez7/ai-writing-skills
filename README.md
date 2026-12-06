@@ -1,12 +1,12 @@
 <h1 align="center">ai-writing-skills</h1>
 
 <p align="center">
-  <b>Tulisan yang masih terdengar seperti kamu.</b><br>
+  <b>Tulisan yang tetap terdengar seperti penulisnya.</b><br>
   Tiga skill untuk Claude yang digunakan untuk memeriksa, menulis, dan memantau gaya tulisan.
 </p>
 
 <p align="center">
-  <img alt="versi" src="https://img.shields.io/badge/versi-1.0.0-5B3FE0">
+  <img alt="versi" src="https://img.shields.io/badge/versi-1.0.1-5B3FE0">
   <img alt="skill" src="https://img.shields.io/badge/skill-3-0B7F82">
   <img alt="bahasa" src="https://img.shields.io/badge/bahasa-Indonesia%20%7C%20English-C93A2E">
   <img alt="lisensi" src="https://img.shields.io/badge/lisensi-MIT-FFC233">
