@@ -9,9 +9,11 @@ Catatan: isi berikut adalah panduan penyusun skill berdasarkan kaidah umum (PUEB
 3. Bentuk aktif bila pelaku penting. Pasif boleh bila pelaku tidak relevan.
 4. Angka, satuan, nama, tanggal ditulis lengkap dan konsisten.
 
-## Padanan kata kaku dan pilihan yang wajar
+## Padanan bentuk panjang dan pilihan ringkas
 
-| Kaku atau bernada mesin | Pilihan wajar |
+Tabel ini adalah bawaan bila penulis tidak memberi contoh. Bila contoh penulis memakai bentuk di kolom kiri (misalnya "melakukan ... terhadap" atau "merupakan"), bentuk penulis dipertahankan. Lihat `gaya-penulis.md`.
+
+| Bentuk panjang atau resmi | Pilihan ringkas |
 | --- | --- |
 | galat (di luar definisi teknis) | kesalahan |
 | mangkus | efektif |
