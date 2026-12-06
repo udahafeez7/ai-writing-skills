@@ -23,16 +23,20 @@ P = [
  ("closer", "Penutup yang mengulang", r"\b(in conclusion|in summary|overall,|dengan demikian,? dapat disimpulkan|secara keseluruhan|to sum up)\b", 2),
  ("future", "Penutup menjanjikan masa depan", r"\b(the future (?:looks|is) bright|exciting times|journey (?:has )?(?:just )?begun|a step in the right direction|masa depan(?: \w+){0,4} (?:cerah|gemilang)|ke depan\b|baru saja dimulai|langkah (?:awal|besar) menuju|berdaya saing global|berkelas dunia|world[- ]class)\b", 2),
  ("pengisi", "Kata pengisi terlarang", r"\b(semata(?:-mata)?|sejatinya|pada hakikatnya|niscaya|senantiasa|kian|mumpuni|paripurna|tak (?:pelak|ayal)|menjelajahi|menyelami|mengupas tuntas|patut dicatat|perlu digarisbawahi|menarik untuk dicermati|penting untuk dicatat|memegang peranan|menjadi kunci|tidak terlepas dari|seiring dengan perkembangan|lanskap|permadani|mencerminkan komitmen|menegaskan komitmen|membuktikan dedikasi|menjadi bukti|navigate the complexit(?:y|ies)|in the realm of|ever[- ]evolving|game[- ]changer|paradigm shift|it is worth noting|it is important to note|at the end of the day)\b", 2),
- ("vague", "Atribusi samar", r"\b(experts (?:agree|say|argue|believe)|studies show|research shows|many believe|observers (?:note|have)|para ahli(?: menyebutkan| berpendapat)?|berbagai pihak|banyak pihak|sejumlah studi)\b", 2),
- ("chat", "Sisa percakapan", r"(\bcertainly!|\bof course!|i hope this helps|let me know if|as an ai\b|semoga membantu|tentu saja!)", 3),
+ ("potential", "Klaim berpotensi tanpa bukti", r"\b(has the potential to|have the potential to|could (?:lead to|become|help to)|may become|berpotensi (?:untuk )?(?:meningkatkan|menjadi)|dapat didefinisikan sebagai|dapat dipahami sebagai)\b", 1),
+ ("vague", "Atribusi samar", r"\b(experts (?:agree|say|argue|believe)|studies show|research shows|many believe|observers (?:note|have)|para ahli(?: menyebutkan| berpendapat)?|berbagai pihak|banyak pihak|sejumlah studi|banyak penelitian|dalam banyak kajian|para peneliti|numerous studies|many studies|it is widely (?:known|accepted))\b", 2),
+ ("chat", "Sisa percakapan", r"(\bcertainly!|\bof course!|i hope this helps|let me know if|as an ai\b|semoga membantu|tentu saja!|\btentu!|berikut (?:ini )?adalah|\bsure!|here (?:is|are) (?:a|an|the|some)\b)", 3),
  ("placeholder", "Placeholder tersisa", r"(\[(?:your|insert|add|nama|isi)[^\]]{0,40}\]|\b20\d\d-XX-XX\b|\bXX[,.]XXX\b|lorem ipsum)", 3),
  ("participle", "Frasa -ing penambah makna", r",\s*(?:highlighting|underscoring|emphasizing|ensuring|reflecting|showcasing|fostering|contributing to|demonstrating)\b", 2),
  ("resume", "Klise resume", r"\b(results?[- ]driven|passionate (?:about|professional)|dynamic (?:professional|team)|proven track record|detail[- ]oriented|team player|fast[- ]paced environment|seasoned professional|adept at|self[- ]starter|go-getter|think outside the box|spearhead(?:ed|ing)?|hit the ground running|value[- ]add|thrives? (?:in|on)|berdedikasi tinggi|pekerja keras|berpengalaman luas|memiliki kemampuan (?:yang )?(?:baik|sangat baik) dalam|mampu bekerja (?:secara )?(?:mandiri maupun|baik dalam) tim|bertanggung jawab dan|profesional yang (?:berdedikasi|dinamis)|siap menghadapi tantangan|berkontribusi signifikan)\b", 2),
 ]
 TRIAD = re.compile(r"\b([A-Za-zÀ-ɏ-]{4,}),\s+([A-Za-zÀ-ɏ-]{4,}),?\s+(?:and|dan|serta)\s+([A-Za-zÀ-ɏ-]{4,})\b", re.I)
 CONNECT = re.compile(r"^(?:oleh karena itu|selain itu|lebih lanjut|di sisi lain|dengan demikian|namun demikian|meski demikian|selanjutnya|di samping itu|moreover|furthermore|additionally|therefore|consequently|in addition|on the other hand|however|thus|hence)\b", re.I)
+STOPGRAM = re.compile(r"^(?:the|a|an|of|in|to|and|is|are|it|that|this|dan|yang|di|ke|dari|untuk|dengan|adalah|ini|itu|pada)( (?:the|a|an|of|in|to|and|is|are|it|that|this|dan|yang|di|ke|dari|untuk|dengan|adalah|ini|itu|pada)){3}$")
+PARA_OPEN = re.compile(r"^(?:another|however|in conclusion|ultimately|furthermore|moreover|additionally|overall|in summary|selain itu|di sisi lain|namun demikian|meskipun demikian|secara keseluruhan|dengan demikian|kesimpulannya|lebih lanjut)\b", re.I)
 SPEC_NUM = re.compile(r"(\d[\d.,]*\s?(?:%|persen|ribu|juta|miliar|k\b|m\b|rp|usd|\$|orang|users?|pengguna|jam|hari|bulan|tahun|years?|months?))|(\$\s?\d)|(rp\s?\d)|\b(19|20)\d\d\b", re.I)
 SPEC_NAME = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}(?:\s[A-Z][a-z]{2,})+\b")
+VOICE = re.compile(r"[\"“][^\"”]{3,120}[\"”]|\([^)]{3,80}\)|\?|\b(?:saya kira|menurut saya|saya rasa|kalau tidak salah|I think|I suspect|I guess|honestly|frankly)\b", re.I)
 SPEC_TOOL = re.compile(r"\b(python|java|sql|excel|kubernetes|docker|aws|azure|gcp|react|node|laravel|tableau|power bi|jira|sap|figma|git|linux|php|golang|swift|r\b)\b", re.I)
 
 def read(path):
@@ -77,8 +81,28 @@ def score_text(text):
         opens = sum(1 for x in sents if CONNECT.match(x))
         if opens / len(sents) >= 0.4:
             hits.append({"family": "connector", "label": "Kalimat dibuka penghubung formal", "match": "%d dari %d kalimat" % (opens, len(sents)), "context": "", "weight": 1, "start": 0, "end": 0}); pts += 1
+    # Repetition (Doru 2025, OR 8.05): the same 4-word phrase appearing 2+ times.
+    toks = re.findall(r"[a-zà-ɏ]+", text.lower())
+    if len(toks) >= 80:
+        seen, flagged = {}, set()
+        for i in range(len(toks) - 3):
+            g = " ".join(toks[i:i + 4]); seen[g] = seen.get(g, 0) + 1
+        reps = [g for g, c in seen.items() if c >= 2 and not STOPGRAM.match(g)]
+        # collapse overlapping grams: keep one per distinct 4-gram family
+        for g in sorted(reps, key=lambda g: -seen[g])[:5]:
+            if any(g.split()[1:] == f.split()[:3] or g.split()[:3] == f.split()[1:] for f in flagged): continue
+            flagged.add(g)
+            hits.append({"family": "repeat", "label": "Frasa diulang", "match": g, "context": "%d kali" % seen[g], "weight": 1, "start": 0, "end": 0}); pts += 1
+    # Template paragraph openers (Wikipedia: formulaic structure): 2+ paragraphs opened by stock transitions.
+    paras = [x.strip() for x in re.split(r"\n\s*\n", text) if x.strip()]
+    tmpl = sum(1 for x in paras if PARA_OPEN.match(x))
+    if len(paras) >= 3 and tmpl >= 2:
+        hits.append({"family": "template", "label": "Paragraf dibuka transisi baku", "match": "%d dari %d paragraf" % (tmpl, len(paras)), "context": "", "weight": 2, "start": 0, "end": 0}); pts += 2
     nums = len(SPEC_NUM.findall(text)); names = len(SPEC_NAME.findall(text)); tools = len(SPEC_TOOL.findall(text))
-    spec = nums * 1.0 + min(names, 8) * 0.5 + min(tools, 8) * 0.5
+    voice = len(VOICE.findall(text))   # dialogue, asides, questions, stated opinion: counter-evidence (patterns.md, step 4)
+    spec = nums * 1.0 + min(names, 8) * 0.5 + min(tools, 8) * 0.5 + min(voice, 6) * 0.5
+    if words >= 150 and nums + names + tools == 0 and voice < 2:   # generic over specific (pattern 51): long text with no number, name or tool
+        hits.append({"family": "nospec", "label": "Tanpa angka, nama, atau alat", "match": "%d kata" % words, "context": "", "weight": 3, "start": 0, "end": 0}); pts += 3
     per100 = pts / max(words, 1) * 100          # weighted hits per 100 words
     density = min(per100 / 6.0, 1.0)            # 6 weighted hits per 100 words saturates
     spec100 = spec / max(words, 1) * 100
@@ -92,7 +116,7 @@ def score_text(text):
     else:
         band = "rendah" if score < 25 else ("sedang" if score < 55 else "tinggi")
     return {"words": words, "score": score, "band": band, "weighted_hits": pts, "families": fams,
-            "specifics": {"angka": nums, "nama": names, "alat": tools}, "hits": sorted(hits, key=lambda h: (h["start"], h["end"]))}
+            "specifics": {"angka": nums, "nama": names, "alat": tools, "suara": voice}, "hits": sorted(hits, key=lambda h: (h["start"], h["end"]))}
 
 def main():
     ap = argparse.ArgumentParser()
