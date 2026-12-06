@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Tulisan yang masih terdengar seperti kamu.</b><br>
-  Tiga skill untuk Claude yang memeriksa, menulis, dan memantau gaya tulisan.
+  Tiga skill untuk Claude yang digunakan untuk memeriksa, menulis, dan memantau gaya tulisan.
 </p>
 
 <p align="center">
@@ -16,29 +16,29 @@
 
 | | Skill | Apa yang dikerjakannya | Coba katakan |
 | --- | --- | --- | --- |
-| 🔴 | `detect-ai-writing` | Membaca teksmu dan menandai pola yang sering muncul pada tulisan mesin. Tiap tanda disertai kutipan pendek dan seberapa kuat buktinya. | "Cek abstrak ini. Ada bagian yang terdengar AI?" |
-| 🟢 | `compose-natural-writing` | Menulis dan menyunting dalam bahasa Indonesia baku atau Inggris. Kalimatnya spesifik, dan kata pengisi seperti "semata-mata" tidak boleh lolos. | "Rapikan paragraf ini supaya tidak kaku." |
-| 🟣 | `resume-ai-dashboard` | Memeriksa banyak resume sekaligus. Hasilnya dasbor dengan persentase per resume dan versi perbaikan yang bisa langsung disalin. | "Periksa folder resume ini dan tampilkan dasbornya." |
+| 🔴 | `detect-ai-writing` | Digunakan untuk membaca teks dan menandai pola yang sering muncul pada tulisan mesin. Setiap tanda disertai kutipan pendek serta tingkat kekuatan buktinya. | "Cek abstrak ini. Ada bagian yang terdengar AI?" |
+| 🟢 | `compose-natural-writing` | Digunakan untuk menulis dan menyunting dalam bahasa Indonesia baku ataupun bahasa Inggris. Kalimatnya dibuat spesifik, dan kata pengisi seperti "semata-mata" tidak diperkenankan muncul. | "Rapikan paragraf ini supaya tidak kaku." |
+| 🟣 | `resume-ai-dashboard` | Digunakan untuk memeriksa banyak resume sekaligus. Hasilnya berupa dasbor yang memuat persentase per resume beserta versi perbaikan yang dapat langsung disalin. | "Periksa folder resume ini dan tampilkan dasbornya." |
 
-## Kenapa skill ini tidak pernah bilang "ini ditulis AI"?
+## Mengapa skill ini tidak pernah menyatakan "ini ditulis AI"?
 
-Itu aturan yang disengaja. Skill hanya melaporkan apa yang terlihat di teks dan seberapa yakin ia. Kamu mendapat daftar yang bisa dicek dan diperbaiki, bukan tuduhan yang tidak bisa dibantah. Alasannya:
+Hal tersebut adalah aturan yang disengaja. Skill ini hanya melaporkan apa yang terlihat pada teks dan tingkat keyakinannya. Pengguna memperoleh daftar yang dapat diperiksa dan diperbaiki, bukan tuduhan yang tidak dapat dibantah. Alasannya sebagai berikut:
 
-- **27%.** Satu detektor gratis menandai median 27% tulisan akademik manusia dari sebelum 2019 sebagai buatan AI.
-- **18 dari 98.** Detektor yang bagus pun sering salah bila hanya sedikit teks di tumpukan yang benar-benar AI. Contoh hitungan: sensitivitas 80%, spesifisitas 98%, 10% teks AI, maka 18 dari 98 tanda keliru (Tsigaris dan Teixeira da Silva, 2026).
-- **Satu tanda tidak membuktikan apa pun.** Satu tanda pisah panjang atau satu kata formal juga ditemukan pada penulis manusia yang rapi.
+- **27%.** Satu detektor gratis menandai median 27% tulisan akademik manusia sebelum tahun 2019 sebagai buatan AI.
+- **18 dari 98.** Detektor yang baik pun sering keliru apabila hanya sedikit teks dalam tumpukan yang benar-benar ditulis AI. Contoh hitungan: sensitivitas 80%, spesifisitas 98%, 10% teks AI, maka 18 dari 98 tanda keliru (Tsigaris dan Teixeira da Silva, 2026).
+- **Satu tanda tidak membuktikan apa pun.** Satu tanda pisah panjang atau satu kata formal juga lazim ditemukan pada penulis manusia yang rapi.
 
-Jadi skill menulis seperti ini:
+Karena itu, skill ini menulis laporan seperti berikut:
 
 > "Paragraf ini menunjukkan 5 tanda dari 3 kelompok. Teksnya 120 kata, jadi keyakinan saya paling tinggi sedang."
 
-dan tidak pernah seperti ini:
+dan tidak pernah seperti berikut:
 
 > ~~"Ini ditulis AI."~~
 
 ## Cara membaca persentase di dasbor
 
-Angkanya adalah indeks kepadatan pola, dari 0 sampai 100. Ini **bukan** peluang bahwa AI yang menulis. Makin banyak pola dari kelompok yang berbeda, dan makin sedikit fakta konkret di teks, makin tinggi angkanya.
+Angka pada dasbor adalah indeks kepadatan pola dengan rentang 0 sampai 100. Angka tersebut **bukan** peluang bahwa AI yang menulis. Semakin banyak pola dari kelompok yang berbeda dan semakin sedikit fakta konkret pada teks, semakin tinggi angkanya.
 
 | Indeks | Pita |
 | --- | --- |
@@ -56,7 +56,7 @@ cd ai-writing-skills
 cp -R skills/* ~/.claude/skills/
 ```
 
-Mulai ulang Claude Code, lalu tulis permintaan seperti contoh di tabel. Dasbor juga bisa dijalankan dari terminal:
+Mulai ulang Claude Code, kemudian ajukan permintaan seperti contoh pada tabel. Dasbor juga dapat dijalankan melalui terminal:
 
 ```bash
 python skills/resume-ai-dashboard/scripts/score.py <folder-atau-berkas> --out scores.json
@@ -72,13 +72,14 @@ Isi kolom `rewrite` dan `gaps` di `scores.json` sebelum merender (Claude melakuk
 1. Wikipedia, *Signs of AI writing* (WikiProject AI Cleanup), dibaca penuh pada 6 Desember 2026. Teks halaman berlisensi CC BY-SA; daftar di sini adalah ringkasan dengan kata-kata sendiri.
 2. Artikel PubMed dan makalah dari Consensus, lengkap dengan DOI di `skills/detect-ai-writing/references/evidence.md`.
 3. Daftar kata pengisi terlarang di `skills/compose-natural-writing/references/kata-pengisi.md`.
+4. Pola gaya penulis, yang dipelajari dari contoh sebelum dan sesudah, di `skills/compose-natural-writing/references/gaya-penulis.md`.
 
 Pola khusus bahasa Indonesia di `compose-natural-writing/references/id-baku.md` adalah tambahan penyusun, bukan hasil dari sumber di atas, dan ditandai sebagai hipotesis.
 
 ## Batasan
 
-- Daftar pola menunjukkan kemungkinan, bukan bukti. Penilai manusia dan detektor otomatis sama-sama bisa salah.
-- Kata yang dianggap tanda AI berubah dari waktu ke waktu dan berbeda antarmodel. Kata "delve" misalnya menurun tajam setelah ramai dibicarakan.
-- Skill ini untuk menyunting tulisan sendiri dan memeriksa naskah dengan adil. Skill ini tidak dimaksudkan untuk menuduh orang atau menipu pemeriksa.
+- Daftar pola menunjukkan kemungkinan, bukan bukti. Penilai manusia dan detektor otomatis sama-sama dapat melakukan kesalahan.
+- Kata yang dianggap sebagai tanda AI berubah dari waktu ke waktu dan berbeda antarmodel. Kata "delve", misalnya, menurun tajam setelah banyak dibicarakan.
+- Skill ini digunakan untuk menyunting tulisan sendiri dan memeriksa naskah sesuai dengan kaidah bahasa yang baik. Skill ini tidak dimaksudkan untuk menuduh pihak lain ataupun melakukan tindakan penipuan terhadap pemeriksa.
 
 Lisensi: MIT.
