@@ -1,0 +1,6 @@
+# Fixtures for language_scan.py: each line should trigger the named check.
+We analysed the behaviour of the model.                         # spelling
+The coauthor re-ran the test.                                    # prefix (re-ran)
+The model used twelve inputs, three layers and two classifiers.  # numbers, serial
+The test was rerun, because the data was late.                   # because
+It took 12 runs — twice.                                         # dash

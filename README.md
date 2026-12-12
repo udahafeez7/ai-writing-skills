@@ -2,22 +2,23 @@
 
 <p align="center">
   <b>Tulisan yang tetap terdengar seperti penulisnya.</b><br>
-  Tiga skill untuk Claude yang digunakan untuk memeriksa, menulis, dan memantau gaya tulisan.
+  Empat skill untuk Claude yang digunakan untuk memeriksa, menulis, menyunting naskah ilmiah, dan memantau gaya tulisan.
 </p>
 
 <p align="center">
-  <img alt="versi" src="https://img.shields.io/badge/versi-1.0.1-5B3FE0">
-  <img alt="skill" src="https://img.shields.io/badge/skill-3-0B7F82">
+  <img alt="versi" src="https://img.shields.io/badge/versi-1.1.0-5B3FE0">
+  <img alt="skill" src="https://img.shields.io/badge/skill-4-0B7F82">
   <img alt="bahasa" src="https://img.shields.io/badge/bahasa-Indonesia%20%7C%20English-C93A2E">
   <img alt="lisensi" src="https://img.shields.io/badge/lisensi-MIT-FFC233">
 </p>
 
-## Tiga skill, tiga pekerjaan
+## Empat skill, empat pekerjaan
 
 | | Skill | Apa yang dikerjakannya | Coba katakan |
 | --- | --- | --- | --- |
 | 🔴 | `detect-ai-writing` | Digunakan untuk membaca teks dan menandai pola yang sering muncul pada tulisan mesin. Setiap tanda disertai kutipan pendek serta tingkat kekuatan buktinya. | "Cek abstrak ini. Ada bagian yang terdengar AI?" |
 | 🟢 | `compose-natural-writing` | Digunakan untuk menulis dan menyunting dalam bahasa Indonesia baku ataupun bahasa Inggris. Kalimatnya dibuat spesifik, dan kata pengisi seperti "semata-mata" tidak diperkenankan muncul. | "Rapikan paragraf ini supaya tidak kaku." |
+| 🔵 | `academic-language-ieee` | Digunakan untuk menyunting bahasa naskah jurnal IEEE: ejaan Amerika, koma serial, angka, awalan tertutup, dan koma antarklausa, lalu mencatat tiap putaran pemeriksa bahasa IEEE beserta saran yang ditolak. Perubahan tidak boleh menggeser angka, sitasi, atau rujuk silang. | "Rapikan bahasa naskah IEEE Access ini dan catat putarannya." |
 | 🟣 | `resume-ai-dashboard` | Digunakan untuk memeriksa banyak resume sekaligus. Hasilnya berupa dasbor yang memuat persentase per resume beserta versi perbaikan yang dapat langsung disalin. | "Periksa folder resume ini dan tampilkan dasbornya." |
 
 ## Mengapa skill ini tidak pernah menyatakan "ini ditulis AI"?
